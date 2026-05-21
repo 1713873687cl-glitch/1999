@@ -1,0 +1,13 @@
+services:
+  wine-scraper:
+    build: .
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./小红书发布:/小红书发布
+      - ./公众号发布:/公众号发布
